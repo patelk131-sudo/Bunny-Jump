@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunny Jump Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">🎮 Game</a>
+    <a href="prompts.html">📝 Prompts</a>
+  </nav>
+  
+  <div class="game-container">
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="instructions">Press SPACE to jump!</div>
+    
+    <div id="game-world">
+      <div id="ground"></div>
+      <div id="bunny">🐰</div>
+    </div>
+    
+    <div id="game-over" class="hidden">
+      <h2>Game Over!</h2>
+      <p>Score: <span id="final-score">0</span></p>
+      <button onclick="resetGame()">Play Again</button>
+    </div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>

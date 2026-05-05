@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Prompts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">🎮 Game</a>
+    <a href="prompts.html">📝 Prompts</a>
+  </nav>
+  
+  <div class="prompts-container">
+    <h1>Your Prompts</h1>
+    <p>Use this space to save your ideas and prompts.</p>
+    
+    <textarea id="prompt-input" placeholder="Type your prompts here..."></textarea>
+    
+    <div class="prompt-actions">
+      <button onclick="savePrompts()">💾 Save</button>
+      <button onclick="clearPrompts()">🗑️ Clear</button>
+    </div>
+    
+    <p class="save-status" id="save-status"></p>
+  </div>
+  
+  <script>
+    const textarea = document.getElementById('prompt-input');
+    const status = document.getElementById('save-status');
+    
+    // Load saved prompts on page load
+    textarea.value = localStorage.getItem('userPrompts') || '';
+    
+    function savePrompts() {
+      localStorage.setItem('userPrompts', textarea.value);
+      status.textContent = '✅ Saved!';
+      setTimeout(() => status.textContent = '', 2000);
+    }
+    
+    function clearPrompts() {
+      if (confirm('Clear all prompts?')) {
+        textarea.value = '';
+        localStorage.removeItem('userPrompts');
+        status.textContent = '🗑️ Cleared';
+        setTimeout(() => status.textContent = '', 2000);
+      }
+    }
+  </script>
+</body>
+</html>
